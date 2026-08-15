@@ -18,7 +18,7 @@
 
   <PropertyGroup>
     <SpaRoot>..\..\client\</SpaRoot>
-    <ClientBuildConfiguration Condition="'$(ClientBuildConfiguration)' == ''">production</ClientBuildConfiguration>
+    <ClientBuildConfiguration Condition="'$(ClientBuildConfiguration)' == ''">development</ClientBuildConfiguration>
   </PropertyGroup>
 
   <!-- Publish-only. The SpaRoot guard no-ops in Docker, whose backend stage copies only src/. -->

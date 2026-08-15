@@ -44,10 +44,10 @@ NHTSA uncached (see [Caching](#caching)).
 Development, Staging, and Production, switched the idiomatic way for each stack — `ASPNETCORE_ENVIRONMENT`
 + layered `appsettings.{Environment}.json` on the backend, Angular `fileReplacements` on the frontend.
 
-> **You are on `prod` — this branch defaults to Production.** A bare `dotnet run`, `dotnet publish`,
-> `docker build`, `docker compose up`, `ng serve`, or `ng build` here gives a Production backend and a
-> production Angular bundle, with no flags. The `dev` and `stage` branches hold the same code with
-> Development / Staging defaults. Every environment stays reachable from any branch via the explicit
+> **You are on `dev` — this branch defaults to Development.** A bare `dotnet run`, `dotnet publish`,
+> `docker build`, `docker compose up`, `ng serve`, or `ng build` here gives a Development backend and a
+> development Angular bundle, with no flags. The `stage` and `prod` branches hold the same code with
+> Staging / Production defaults. Every environment stays reachable from any branch via the explicit
 > flags below.
 
 |                        | Development                  | Staging                                    | Production                                  |

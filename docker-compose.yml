@@ -3,11 +3,11 @@ services:
     build:
       context: .
       args:
-        CLIENT_CONFIG: ${CLIENT_CONFIG:-production}
+        CLIENT_CONFIG: ${CLIENT_CONFIG:-development}
     ports:
       - "8080:8080"
     environment:
-      - ASPNETCORE_ENVIRONMENT=${ASPNETCORE_ENVIRONMENT:-Production}
+      - ASPNETCORE_ENVIRONMENT=${ASPNETCORE_ENVIRONMENT:-Development}
       - NhtsaApi__BaseUrl=https://vpic.nhtsa.dot.gov/api/vehicles/
       - NhtsaApi__TimeoutSeconds=5
       - Redis__ConnectionString=redis:6379
