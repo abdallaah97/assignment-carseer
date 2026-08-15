@@ -3,7 +3,7 @@ WORKDIR /app
 COPY client/package.json client/package-lock.json ./
 RUN npm ci
 COPY client/ .
-ARG CLIENT_CONFIG=production
+ARG CLIENT_CONFIG=staging
 RUN npx ng build --configuration $CLIENT_CONFIG
 
 FROM mcr.microsoft.com/dotnet/sdk:10.0 AS backend-build
@@ -19,7 +19,7 @@ RUN dotnet publish src/Carseer.Api/Carseer.Api.csproj -c Release -o /app/publish
 
 FROM mcr.microsoft.com/dotnet/aspnet:10.0 AS final
 WORKDIR /app
-ARG ASPNET_ENV=Production
+ARG ASPNET_ENV=Staging
 ENV ASPNETCORE_URLS=http://+:8080
 ENV ASPNETCORE_ENVIRONMENT=$ASPNET_ENV
 EXPOSE 8080

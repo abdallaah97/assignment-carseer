@@ -1,14 +1,15 @@
 {
   "$schema": "https://json.schemastore.org/launchsettings.json",
-  "//": "Branch default: Production. The first profile is what a bare `dotnet run` picks.",
+  "//": "Branch default: Staging. The first profile is what a bare `dotnet run` picks.",
   "profiles": {
-    "Production": {
+    "Staging": {
       "commandName": "Project",
       "dotnetRunMessages": true,
-      "launchBrowser": false,
-      "applicationUrl": "http://localhost:5160",
+      "launchBrowser": true,
+      "launchUrl": "Swagger",
+      "applicationUrl": "http://localhost:5159",
       "environmentVariables": {
-        "ASPNETCORE_ENVIRONMENT": "Production"
+        "ASPNETCORE_ENVIRONMENT": "Staging"
       }
     },
     "Development": {
@@ -21,14 +22,13 @@
         "ASPNETCORE_ENVIRONMENT": "Development"
       }
     },
-    "Staging": {
+    "Production": {
       "commandName": "Project",
       "dotnetRunMessages": true,
-      "launchBrowser": true,
-      "launchUrl": "Swagger",
-      "applicationUrl": "http://localhost:5159",
+      "launchBrowser": false,
+      "applicationUrl": "http://localhost:5160",
       "environmentVariables": {
-        "ASPNETCORE_ENVIRONMENT": "Staging"
+        "ASPNETCORE_ENVIRONMENT": "Production"
       }
     }
   }

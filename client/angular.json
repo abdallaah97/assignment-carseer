@@ -84,7 +84,7 @@
               "sourceMap": true
             }
           },
-          "defaultConfiguration": "production"
+          "defaultConfiguration": "staging"
         },
         "serve": {
           "builder": "@angular/build:dev-server",
@@ -102,7 +102,7 @@
               "buildTarget": "client:build:development"
             }
           },
-          "defaultConfiguration": "production"
+          "defaultConfiguration": "staging"
         },
         "test": {
           "builder": "@angular/build:unit-test"
