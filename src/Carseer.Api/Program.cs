@@ -1,9 +1,27 @@
+using System.Net;
 using Carseer.Api.Middleware;
 using Carseer.Api.RateLimiting;
 using Carseer.Application;
 using Carseer.Infrastructure;
+using Microsoft.AspNetCore.HttpOverrides;
 
 var builder = WebApplication.CreateBuilder(args);
+
+var knownProxies = builder.Configuration.GetSection("ForwardedHeaders:KnownProxies").Get<string[]>() ?? [];
+
+builder.Services.Configure<ForwardedHeadersOptions>(options =>
+{
+    options.ForwardedHeaders = ForwardedHeaders.XForwardedFor | ForwardedHeaders.XForwardedProto;
+
+    // Trust nothing but the addresses named in config: an unpinned proxy list makes X-Forwarded-For
+    // caller-controlled again, handing the rate limiter a fresh identity per request.
+    options.KnownNetworks.Clear();
+    options.KnownProxies.Clear();
+    foreach (var proxy in knownProxies)
+    {
+        options.KnownProxies.Add(IPAddress.Parse(proxy));
+    }
+});
 
 builder.Services.AddApplication();
 builder.Services.AddInfrastructure(builder.Configuration);
@@ -30,6 +48,12 @@ builder.Services.AddCors(options =>
 });
 
 var app = builder.Build();
+
+// Only when a proxy is explicitly configured; with none, X-Forwarded-For stays ignored.
+if (knownProxies.Length > 0)
+{
+    app.UseForwardedHeaders();
+}
 
 app.UseExceptionHandler();
 

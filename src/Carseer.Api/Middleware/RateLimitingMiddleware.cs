@@ -106,7 +106,8 @@ public sealed class RateLimitingMiddleware(
             client, rejections.Count, detection.Window, context.Request.Method, context.Request.Path);
     }
 
-    // X-Forwarded-For is ignored: nothing proxies this app, so it is forgeable.
+    // Connection address only. X-Forwarded-For reaches this solely via UseForwardedHeaders, which
+    // Program.cs enables only for explicitly pinned proxies - otherwise it is forgeable.
     private static string ResolveClientKey(HttpContext context)
     {
         var address = context.Connection.RemoteIpAddress;
