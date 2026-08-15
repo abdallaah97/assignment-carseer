@@ -15,7 +15,7 @@ image that was already built and pushed in step 1. Two plain `docker run` comman
 user-defined network reproduce the same topology (Redis unreachable from outside the network, app
 depends on it by container name) without that cost.
 
-**Live demo:** _not yet deployed — add the URL here once step 5 below is verified._
+**Live demo:** https://51.21.195.149.sslip.io (the `dev` branch; `http://51.21.195.149` redirects there).
 
 ## 1. Push the image somewhere pullable
 
@@ -82,11 +82,42 @@ docker exec redis redis-cli KEYS "carseer:*"                       # confirm the
 
 Open `http://<elastic-ip>/` in a browser for the full app.
 
-## 6. (Optional) HTTPS via a free domain + Caddy
+## 6. HTTPS via Caddy
 
-Point a free DNS name (e.g. a Duck DNS subdomain) at the Elastic IP, then run Caddy as a small reverse
-proxy in front of the container for automatic Let's Encrypt HTTPS. Plain HTTP on the IP is acceptable
-for demo purposes; this is the documented next step rather than a requirement.
+No public CA issues an ordinary certificate for a bare IP, so the deployment uses
+`<elastic-ip>.sslip.io` — a wildcard DNS service that resolves any IP embedded in the name, needing no
+registrar or signup. Caddy terminates TLS and obtains a real Let's Encrypt certificate automatically.
+
+Give Caddy a fixed address on the network, and stop publishing the app's port — Caddy owns 80/443 now:
+
+```bash
+docker network create --subnet 172.28.0.0/16 carseer-net
+docker run -d --restart unless-stopped --network carseer-net --name caddy --ip 172.28.0.10 \
+  -p 80:80 -p 443:443 \
+  -v /opt/carseer/Caddyfile:/etc/caddy/Caddyfile:ro \
+  -v caddy_data:/data -v caddy_config:/config \
+  caddy:2-alpine
+```
+
+```caddyfile
+<elastic-ip>.sslip.io {
+	reverse_proxy carseer:8080
+}
+
+http://<elastic-ip> {
+	redir https://<elastic-ip>.sslip.io{uri} permanent
+}
+```
+
+**A proxy breaks per-client rate limiting unless you pin it.** With Caddy in front, every request now
+arrives from Caddy's address, so all visitors would share one bucket. Run the app with
+`-e ForwardedHeaders__KnownProxies__0=172.28.0.10`, which is the only thing that makes the app honour
+`X-Forwarded-For` — left unset, the header is ignored, because an unpinned one is caller-controlled.
+Verify with `docker exec redis redis-cli KEYS 'carseer:ratelimit:*'`: the keys must show real client
+IPs, not `172.28.0.10`.
+
+The certificate lives in the `caddy_data` volume, so it survives restarts, and Caddy renews it
+automatically. Security-group note: allow inbound 443 alongside 80.
 
 ## Cost control
 
