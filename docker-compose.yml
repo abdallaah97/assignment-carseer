@@ -1,0 +1,31 @@
+services:
+  carseer:
+    build:
+      context: .
+      args:
+        CLIENT_CONFIG: ${CLIENT_CONFIG:-production}
+    ports:
+      - "8080:8080"
+    environment:
+      - ASPNETCORE_ENVIRONMENT=${ASPNETCORE_ENVIRONMENT:-Production}
+      - NhtsaApi__BaseUrl=https://vpic.nhtsa.dot.gov/api/vehicles/
+      - NhtsaApi__TimeoutSeconds=5
+      - Redis__ConnectionString=redis:6379
+    depends_on:
+      redis:
+        condition: service_healthy
+
+  redis:
+    image: redis:7-alpine
+    command: >
+      redis-server
+      --maxmemory 64mb
+      --maxmemory-policy allkeys-lru
+      --save ""
+      --appendonly no
+    # No `ports:` - reachable only on the compose network, never from the host.
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 5

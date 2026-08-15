@@ -1,0 +1,119 @@
+:root {
+  --color-bg: #f5f6f8;
+  --color-surface: #ffffff;
+  --color-text: #1a1f29;
+  --color-text-muted: #5b6472;
+  --color-border: #dde2e8;
+  --color-accent: #2454a8;
+  --color-accent-soft: #e4ecf9;
+  --color-danger: #b3261e;
+  --color-danger-soft: #fbeceb;
+  --radius: 8px;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family:
+    -apple-system,
+    BlinkMacSystemFont,
+    'Segoe UI',
+    Roboto,
+    Helvetica,
+    Arial,
+    sans-serif;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+label {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-text-muted);
+  margin-bottom: var(--space-2);
+}
+
+input[type='number'] {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: var(--radius);
+  border: 1px solid var(--color-border);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font-size: 15px;
+  font-family: inherit;
+
+  &:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 1px;
+  }
+
+  &:disabled {
+    background: var(--color-bg);
+    color: var(--color-text-muted);
+    cursor: not-allowed;
+  }
+}
+
+.ng-select {
+  font-size: 15px;
+  font-family: inherit;
+
+  &.ng-select-focused:not(.ng-select-opened) > .ng-select-container {
+    border-color: var(--color-accent);
+    box-shadow: none;
+  }
+
+  .ng-select-container {
+    min-height: 42px;
+    border-radius: var(--radius);
+    border-color: var(--color-border);
+    background: var(--color-surface);
+    color: var(--color-text);
+  }
+
+  &.ng-select-disabled > .ng-select-container {
+    background: var(--color-bg);
+    color: var(--color-text-muted);
+  }
+
+  .ng-dropdown-panel {
+    border-radius: var(--radius);
+    border-color: var(--color-border);
+
+    .ng-option.ng-option-selected,
+    .ng-option.ng-option-marked {
+      background: var(--color-accent-soft);
+      color: var(--color-text);
+    }
+  }
+}
+
+.field-error {
+  margin: var(--space-2) 0 0;
+  font-size: 13px;
+  color: var(--color-danger);
+}
+
+.field-hint {
+  margin: var(--space-2) 0 0;
+  font-size: 13px;
+  color: var(--color-text-muted);
+}

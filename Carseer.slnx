@@ -1,0 +1,13 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Carseer.Api/Carseer.Api.csproj" />
+    <Project Path="src/Carseer.Application/Carseer.Application.csproj" />
+    <Project Path="src/Carseer.Domain/Carseer.Domain.csproj" />
+    <Project Path="src/Carseer.Infrastructure/Carseer.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Carseer.Api.Tests/Carseer.Api.Tests.csproj" />
+    <Project Path="tests/Carseer.Application.Tests/Carseer.Application.Tests.csproj" />
+    <Project Path="tests/Carseer.Infrastructure.Tests/Carseer.Infrastructure.Tests.csproj" />
+  </Folder>
+</Solution>

@@ -1,0 +1,19 @@
+## .NET
+bin/
+obj/
+out/
+*.user
+
+## Angular / Node
+client/node_modules/
+client/dist/
+client/.angular/
+
+## IDE
+.vs/
+.vscode/
+*.swp
+
+## OS
+.DS_Store
+Thumbs.db
