@@ -78,6 +78,23 @@ public sealed class RateLimitingTests
         Assert.Null(response.Headers.CacheControl);
     }
 
+    // Without a pinned proxy, a forged header must not buy the caller a fresh allowance.
+    [Fact]
+    public async Task Ignores_a_forged_x_forwarded_for_header()
+    {
+        var limiter = StubLimiter();
+        using var factory = new RateLimitedApiFactory(limiter.Object);
+        using var client = factory.CreateClient();
+
+        client.DefaultRequestHeaders.Add("X-Forwarded-For", "203.0.113.77");
+        await client.GetAsync("/api/makes");
+
+        limiter.Verify(
+            l => l.TryAcquireAsync(It.Is<string>(key => key.Contains("203.0.113.77", StringComparison.Ordinal)),
+                                   It.IsAny<int>(), It.IsAny<TimeSpan>()),
+            Times.Never);
+    }
+
     [Fact]
     public async Task Applies_the_tighter_policy_to_the_models_endpoint()
     {
